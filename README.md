@@ -12,7 +12,17 @@ npm run dev                           # 打开 http://localhost:8787 ，后台�
 ```
 改前端时想要热更新：一个终端运行 `npx wrangler dev`，另一个终端运行 `npm run dev:web`（打开 http://localhost:5173）。
 
-## 部署到线上（第一次）
+## 部署到线上：用 Cloudflare 网页后台（推荐，不用装命令行）
+1. Cloudflare 控制台 → Storage & Databases → D1 → Create，名字填 `ptjob-testlist`，复制 Database ID，填进 `wrangler.jsonc` 的 `database_id` 并提交。
+2. Workers & Pages → Create → Import a repository → 选这个 GitHub 仓库：
+   - Build command：`npm run build`
+   - Deploy command：`npx wrangler d1 migrations apply ptjob-testlist --remote && npx wrangler deploy`（每次部署时自动建表、写入占位测试）
+3. 部署完成后，进入这个 Worker → Settings → Variables and Secrets，添加两个 **Secret** 类型的变量：`ADMIN_PASSWORD`（后台密码）、`SECRET`（32 位以上随机串），然后重新部署一次。
+4. Settings → Domains & Routes → Add → Custom Domain，绑定自己的域名（域名需要先托管在 Cloudflare）。
+
+以后每次往 main 分支推送代码，都会自动部署。
+
+## 部署到线上：命令行方式
 ```bash
 npx wrangler login
 npx wrangler d1 create ptjob-testlist          # 把输出的 database_id 填进 wrangler.jsonc

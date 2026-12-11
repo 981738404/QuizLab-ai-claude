@@ -6,10 +6,10 @@
   "scripts": {
     "dev:web": "vite",
     "build": "vite build",
-    "db:init:local": "wrangler d1 migrations apply ptjob-testlist --local && wrangler d1 execute ptjob-testlist --local --file=seed/seed.sql",
-    "db:init:remote": "wrangler d1 migrations apply ptjob-testlist --remote && wrangler d1 execute ptjob-testlist --remote --file=seed/seed.sql",
+    "db:init:local": "wrangler d1 migrations apply ptjob-testlist --local",
+    "db:init:remote": "wrangler d1 migrations apply ptjob-testlist --remote",
     "dev": "vite build && wrangler dev",
-    "deploy": "vite build && wrangler deploy",
+    "deploy": "vite build && wrangler d1 migrations apply ptjob-testlist --remote && wrangler deploy",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
