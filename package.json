@@ -1,15 +1,15 @@
 {
-  "name": "ptjob-testlist",
+  "name": "quizlab",
   "private": true,
   "version": "0.1.0",
   "type": "module",
   "scripts": {
     "dev:web": "vite",
     "build": "vite build",
-    "db:init:local": "wrangler d1 migrations apply ptjob-testlist --local",
-    "db:init:remote": "wrangler d1 migrations apply ptjob-testlist --remote",
+    "db:init:local": "wrangler d1 migrations apply quizlab --local",
+    "db:init:remote": "wrangler d1 migrations apply quizlab --remote",
     "dev": "vite build && wrangler dev",
-    "deploy": "vite build && wrangler d1 migrations apply ptjob-testlist --remote && wrangler deploy",
+    "deploy": "vite build && wrangler d1 migrations apply quizlab --remote && wrangler deploy",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

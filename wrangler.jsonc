@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "ptjob-testlist",
+  "name": "quizlab",
   "main": "worker/index.ts",
   "compatibility_date": "2025-12-01",
   "assets": {
@@ -12,8 +12,8 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "ptjob-testlist",
-      // 部署前执行 `npx wrangler d1 create ptjob-testlist`，把返回的 database_id 填到这里
+      "database_name": "quizlab",
+      // 部署前执行 `npx wrangler d1 create quizlab`，把返回的 database_id 填到这里
       "database_id": "00000000-0000-0000-0000-000000000000",
       "migrations_dir": "migrations"
     }

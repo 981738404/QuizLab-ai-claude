@@ -10,7 +10,7 @@ function App() {
   return (
     <BrowserRouter>
       <header className="topbar">
-        <Link to="/" className="brand">🧩 趣味测试</Link>
+        <Link to="/" className="brand">🧩 QuizLab</Link>
       </header>
       <main className="container">
         <Routes>

@@ -1,4 +1,4 @@
-# 趣味测试网站：技术方案与设计文档（v0.1）
+# QuizLab：技术方案与设计文档（v0.1）
 
 ## 1. 结论
 
@@ -40,13 +40,13 @@ Cloudflare Worker（一个服务，全球边缘节点）
 3. 在本项目目录执行（详见 README）：
    ```bash
    npx wrangler login
-   npx wrangler d1 create ptjob-testlist      # 把返回的 database_id 填进 wrangler.jsonc
+   npx wrangler d1 create quizlab      # 把返回的 database_id 填进 wrangler.jsonc
    npm run db:init:remote                      # 建表 + 写入占位测试
    npx wrangler secret put ADMIN_PASSWORD      # 设置管理员密码
    npx wrangler secret put SECRET              # 设置 32 位以上随机字符串
    npm run deploy
    ```
-4. Cloudflare 控制台 → Workers → ptjob-testlist → Settings → Domains & Routes → **Add Custom Domain**，填 `quiz.你的域名.com`。几分钟后 HTTPS 证书自动生效，把这个链接发给别人就能访问。
+4. Cloudflare 控制台 → Workers → quizlab → Settings → Domains & Routes → **Add Custom Domain**，填 `quiz.你的域名.com`。几分钟后 HTTPS 证书自动生效，把这个链接发给别人就能访问。
 
 **成本：** 域名约 ¥70–90/年，其他全部免费。超出免费额度后，Workers 付费版是 $5/月。
 
